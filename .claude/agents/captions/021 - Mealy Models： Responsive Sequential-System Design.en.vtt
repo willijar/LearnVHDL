@@ -1,0 +1,1234 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.840 --> 00:00:05.110
+So this video is part of my sequence in
+
+00:00:05.120 --> 00:00:06.870
+the introduction to digital design using
+
+00:00:06.880 --> 00:00:10.190
+VHDL. And I'm going to look at uh
+
+00:00:10.200 --> 00:00:11.750
+synchronous machines using the Mealy
+
+00:00:11.760 --> 00:00:13.470
+model approach. So in a previous video,
+
+00:00:13.480 --> 00:00:16.150
+I've used the Moore model um where the
+
+00:00:16.160 --> 00:00:18.470
+output is a function of the state. And
+
+00:00:18.480 --> 00:00:20.110
+of course, we have the transitions which
+
+00:00:20.120 --> 00:00:21.550
+depend on the current state and the
+
+00:00:21.560 --> 00:00:23.270
+inputs. The Mealy model distinguishing
+
+00:00:23.280 --> 00:00:25.870
+feature is that the output is a function
+
+00:00:25.880 --> 00:00:27.710
+both of the current state and the
+
+00:00:27.720 --> 00:00:28.890
+inputs.
+
+00:00:28.900 --> 00:00:30.670
+So we represent these using a state
+
+00:00:30.680 --> 00:00:33.230
+diagram with circles representing nodes
+
+00:00:33.240 --> 00:00:35.790
+which correspond to specific states. We
+
+00:00:35.800 --> 00:00:37.910
+have arcs that that show the transition
+
+00:00:37.920 --> 00:00:40.350
+between these states and the arcs are a
+
+00:00:40.360 --> 00:00:42.150
+function of input expressions. So you
+
+00:00:42.160 --> 00:00:44.390
+change between states, uh it's a
+
+00:00:44.400 --> 00:00:45.870
+synchronous state machine on a clock
+
+00:00:45.880 --> 00:00:48.950
+edge uh depending on the input. But we
+
+00:00:48.960 --> 00:00:52.190
+also have Mealy outputs as a function of
+
+00:00:52.200 --> 00:00:54.070
+the current state. So just be clear
+
+00:00:54.080 --> 00:00:56.550
+here, the outputs here are a function of
+
+00:00:56.560 --> 00:00:58.750
+the current state shown on the left here
+
+00:00:58.760 --> 00:01:01.310
+before we move we change state and the
+
+00:01:01.320 --> 00:01:12.040
+input expression.
+
+00:01:12.050 --> 00:01:12.690
+&gt;&gt; [gasps]
+
+00:01:12.700 --> 00:01:15.350
+&gt;&gt; So here is a simple Mealy model example.
+
+00:01:15.360 --> 00:01:18.550
+And we have two states, A and B. Um and
+
+00:01:18.560 --> 00:01:20.550
+we have single bit coming in. So that
+
+00:01:20.560 --> 00:01:23.350
+means we're going to have two arcs, two
+
+00:01:23.360 --> 00:01:25.150
+possible transitions from each state
+
+00:01:25.160 --> 00:01:26.910
+depending on whether the input is a zero
+
+00:01:26.920 --> 00:01:27.760
+or a one.
+
+00:01:27.770 --> 00:01:28.850
+&gt;&gt; [snorts]
+
+00:01:28.860 --> 00:01:30.130
+&gt;&gt; Um so if [clears throat] we look at
+
+00:01:30.140 --> 00:01:32.770
+state A, you'll see that if the input is
+
+00:01:32.780 --> 00:01:35.050
+zero, we stay in state A and the output
+
+00:01:35.060 --> 00:01:37.130
+stays at zero. If the input is a one, we
+
+00:01:37.140 --> 00:01:39.770
+move across to state B uh and the output
+
+00:01:39.780 --> 00:01:42.450
+is also zero. State B, if the input is
+
+00:01:42.460 --> 00:01:43.970
+once we're on state B, if the input is
+
+00:01:43.980 --> 00:01:46.330
+zero, we stay on state B and output is
+
+00:01:46.340 --> 00:01:48.930
+zero. And if the input is a one, we
+
+00:01:48.940 --> 00:01:51.010
+output a one and go back to state A. So
+
+00:01:51.020 --> 00:01:53.570
+what we'll see here is that if the input
+
+00:01:53.580 --> 00:01:56.250
+uh value changes to a one, we have a
+
+00:01:56.260 --> 00:01:59.162
+state transition between A and B and we
+
+00:01:59.172 --> 00:02:02.842
+switch between them.
+
+00:02:02.852 --> 00:02:05.122
+So formally these are represented uh as
+
+00:02:05.132 --> 00:02:07.002
+shown here. A Mealy model defines the
+
+00:02:07.012 --> 00:02:09.202
+current state, sorry the next state is a
+
+00:02:09.212 --> 00:02:11.282
+function of the current inputs and the
+
+00:02:11.292 --> 00:02:12.482
+current states.
+
+00:02:12.492 --> 00:02:14.282
+So on a clock edge then of course the
+
+00:02:14.292 --> 00:02:16.042
+current state, the next state becomes
+
+00:02:16.052 --> 00:02:17.682
+the current state, but that that that
+
+00:02:17.692 --> 00:02:19.802
+change occurs on a clock edge. Now the
+
+00:02:19.812 --> 00:02:21.602
+output of a Mealy model is a function of
+
+00:02:21.612 --> 00:02:23.322
+the current inputs and the current
+
+00:02:23.332 --> 00:02:24.282
+state.
+
+00:02:24.292 --> 00:02:25.882
+And because the output is a function of
+
+00:02:25.892 --> 00:02:28.362
+the inputs, an output an output can
+
+00:02:28.372 --> 00:02:31.522
+change as soon as an input changes. It
+
+00:02:31.532 --> 00:02:33.282
+doesn't wait for a state change. It
+
+00:02:33.292 --> 00:02:37.191
+doesn't wait for the next clock edge.
+
+00:02:37.201 --> 00:02:37.562
+&gt;&gt; [clears throat]
+
+00:02:37.572 --> 00:02:39.762
+&gt;&gt; So this is how we represent the logic.
+
+00:02:39.772 --> 00:02:42.002
+Um as before we we I'm using three
+
+00:02:42.012 --> 00:02:45.002
+blocks. We have we have a state register
+
+00:02:45.012 --> 00:02:47.962
+which is clocked uh and that basically
+
+00:02:47.972 --> 00:02:50.002
+the output of that is our current state.
+
+00:02:50.012 --> 00:02:51.322
+It's some whatever bits we need for the
+
+00:02:51.332 --> 00:02:54.562
+current state changes. So we have logic
+
+00:02:54.572 --> 00:02:56.402
+which is a function of the current state
+
+00:02:56.412 --> 00:02:59.282
+on the left and inputs which may be
+
+00:02:59.292 --> 00:03:01.602
+asynchronous.
+
+00:03:01.612 --> 00:03:05.402
+Um and that determines the next state.
+
+00:03:05.412 --> 00:03:07.082
+That's pure combinational logic. And
+
+00:03:07.092 --> 00:03:08.682
+then we look at the outputs. In this
+
+00:03:08.692 --> 00:03:10.082
+case it's that they are a function of
+
+00:03:10.092 --> 00:03:12.042
+both the current state and the inputs
+
+00:03:12.052 --> 00:03:14.062
+which may be asynchronous.
+
+00:03:14.072 --> 00:03:15.222
+So the outputs are what we call
+
+00:03:15.232 --> 00:03:17.702
+immediate or Mealy outputs and they can
+
+00:03:17.712 --> 00:03:19.902
+change as soon as an input changes, not
+
+00:03:19.912 --> 00:03:22.582
+waiting for a clock edge.
+
+00:03:22.592 --> 00:03:25.142
+Um now note that the Mealy outputs may
+
+00:03:25.152 --> 00:03:26.902
+be asynchronous if the inputs are
+
+00:03:26.912 --> 00:03:28.022
+asynchronous.
+
+00:03:28.032 --> 00:03:29.982
+Um you know, so they're just functions
+
+00:03:29.992 --> 00:03:30.982
+of the inputs and can change
+
+00:03:30.992 --> 00:03:32.862
+immediately.
+
+00:03:32.872 --> 00:03:34.622
+That means they're they can they're it's
+
+00:03:34.632 --> 00:03:36.462
+a good basis for a reactive circuit
+
+00:03:36.472 --> 00:03:37.542
+where you don't want to wait for the
+
+00:03:37.552 --> 00:03:39.182
+next clock for the outputs to change.
+
+00:03:39.192 --> 00:03:40.622
+You need to respond immediately. So if
+
+00:03:40.632 --> 00:03:42.182
+you want a high speed reactive
+
+00:03:42.192 --> 00:03:45.222
+asynchronous logic circuit this this uh
+
+00:03:45.232 --> 00:03:46.902
+where you need to react promptly, this
+
+00:03:46.912 --> 00:03:49.742
+might be an appropriate choice. [gasps]
+
+00:03:49.752 --> 00:03:52.102
+Uh pure Mealy models however uh the
+
+00:03:52.112 --> 00:03:54.102
+outputs are asynchronous and that makes
+
+00:03:54.112 --> 00:03:56.582
+them not so useful for when designing uh
+
+00:03:56.592 --> 00:03:58.962
+general purpose synchronous circuits.
+
+00:03:58.972 --> 00:04:00.682
+Problem we've got is of course if we
+
+00:04:00.692 --> 00:04:02.884
+have asynchronous signals, if they
+
+00:04:02.894 --> 00:04:06.244
+transition, um say they're they're an
+
+00:04:06.254 --> 00:04:07.924
+input to a flip-flop and it happens to
+
+00:04:07.934 --> 00:04:10.204
+be on the just on the clock edge, the
+
+00:04:10.214 --> 00:04:12.164
+the output's undefined. We may get
+
+00:04:12.174 --> 00:04:14.524
+oscillations. Um so it's not not good
+
+00:04:14.534 --> 00:04:17.084
+for synchronous circuits. So typically
+
+00:04:17.094 --> 00:04:18.484
+in in general purpose synchronous
+
+00:04:18.494 --> 00:04:20.364
+circuits, we need a we need synchronous
+
+00:04:20.374 --> 00:04:22.764
+signals. So we might then have to
+
+00:04:22.774 --> 00:04:24.484
+synchronize the outputs of our Mealy
+
+00:04:24.494 --> 00:04:25.884
+model.
+
+00:04:25.894 --> 00:04:27.244
+And you do that using edge-triggered
+
+00:04:27.254 --> 00:04:28.884
+flip-flops.
+
+00:04:28.894 --> 00:04:31.364
+So [snorts] we can uh synchronize either
+
+00:04:31.374 --> 00:04:33.364
+the inputs to the Mealy model output
+
+00:04:33.374 --> 00:04:35.284
+combinational logic block. So we could
+
+00:04:35.294 --> 00:04:37.004
+synchronize just the external inputs
+
+00:04:37.014 --> 00:04:38.304
+now. Of course, we've lost that high
+
+00:04:38.314 --> 00:04:40.384
+speed reactiveness because we're now
+
+00:04:40.394 --> 00:04:42.264
+delaying them to the clock edge. But
+
+00:04:42.274 --> 00:04:44.504
+that would mean that the outputs of the
+
+00:04:44.514 --> 00:04:46.184
+Mealy circuit would be synchronous as
+
+00:04:46.194 --> 00:04:48.744
+well. We could of course add the logic
+
+00:04:48.754 --> 00:04:51.944
+at the output of the uh Mealy uh logic
+
+00:04:51.954 --> 00:04:54.064
+block before we pass it on to subsequent
+
+00:04:54.074 --> 00:04:55.584
+synchronous circuits.
+
+00:04:55.594 --> 00:04:57.224
+And in principle, you could do both.
+
+00:04:57.234 --> 00:04:59.184
+That's a bit of overkill and not
+
+00:04:59.194 --> 00:05:02.744
+necessary.
+
+00:05:02.754 --> 00:05:04.384
+One of the things to bear in mind, these
+
+00:05:04.394 --> 00:05:06.464
+these different techniques will give
+
+00:05:06.474 --> 00:05:08.104
+different timing.
+
+00:05:08.114 --> 00:05:09.784
+So a synchronized Mealy machine,
+
+00:05:09.794 --> 00:05:11.704
+depending how you do it, does not
+
+00:05:11.714 --> 00:05:13.704
+exactly give exactly the same output
+
+00:05:13.714 --> 00:05:16.064
+sequence as an unsynchronized machine.
+
+00:05:16.074 --> 00:05:17.464
+You have to be clear about that and
+
+00:05:17.474 --> 00:05:19.284
+aware of it. So you need to design
+
+00:05:19.294 --> 00:05:20.924
+knowing what's going to happen, how
+
+00:05:20.934 --> 00:05:23.684
+you're going to synchronize it. [snorts]
+
+00:05:23.694 --> 00:05:25.564
+So comparison of a Mealy and a Moore
+
+00:05:25.574 --> 00:05:27.884
+model. Moore model with inherently
+
+00:05:27.894 --> 00:05:29.804
+stable synchronized outputs is a
+
+00:05:29.814 --> 00:05:32.584
+convenient model to and
+
+00:05:32.594 --> 00:05:34.444
+and compatible, you know, with with
+
+00:05:34.454 --> 00:05:37.084
+synchronous circuits directly.
+
+00:05:37.094 --> 00:05:40.484
+Mealy models generally require fewer
+
+00:05:40.494 --> 00:05:42.004
+states than Moore models, and we're
+
+00:05:42.014 --> 00:05:43.484
+going to see that in a subsequent
+
+00:05:43.494 --> 00:05:45.364
+example where I look at a a sequence
+
+00:05:45.374 --> 00:05:47.484
+detector to satisfy a specific
+
+00:05:47.494 --> 00:05:48.764
+requirement. And that could be a
+
+00:05:48.774 --> 00:05:50.764
+considerable advantage depending on the
+
+00:05:50.774 --> 00:05:53.124
+task. However, the fact that it has
+
+00:05:53.134 --> 00:05:55.164
+asynchronous outputs, which then require
+
+00:05:55.174 --> 00:05:57.084
+synchronizing logic, might be a
+
+00:05:57.094 --> 00:06:00.244
+disadvantage. So there's pros and cons.
+
+00:06:00.254 --> 00:06:02.604
+Typically, synchronized output Mealy
+
+00:06:02.614 --> 00:06:04.804
+models are often the default model used
+
+00:06:04.814 --> 00:06:07.165
+in the US, or at least there this is
+
+00:06:07.175 --> 00:06:10.365
+reflected in many USA based textbooks.
+
+00:06:10.375 --> 00:06:12.805
+Whereas in the Europe and the UK, we
+
+00:06:12.815 --> 00:06:14.245
+typically have mirror models in the
+
+00:06:14.255 --> 00:06:16.085
+textbooks, and then we also use
+
+00:06:16.095 --> 00:06:19.005
+asynchronous uh state machine models.
+
+00:06:19.015 --> 00:06:21.365
+Sorry, algorithmic state machine models
+
+00:06:21.375 --> 00:06:22.845
+were often used as the default models.
+
+00:06:22.855 --> 00:06:24.125
+Algorithmic state machine, which I'll
+
+00:06:24.135 --> 00:06:26.285
+cover in a subsequent video, is really
+
+00:06:26.295 --> 00:06:29.045
+combining uh Mealy and Moore, immediate
+
+00:06:29.055 --> 00:06:31.285
+outputs and state outputs in in one
+
+00:06:31.295 --> 00:06:32.405
+diagram.
+
+00:06:32.415 --> 00:06:35.445
+And I will cover that later.
+
+00:06:35.455 --> 00:06:37.245
+If you're using some sort of design
+
+00:06:37.255 --> 00:06:40.085
+tools, uh typically they'll accommodate
+
+00:06:40.095 --> 00:06:42.625
+both Moore and Mealy and the ASM model.
+
+00:06:42.635 --> 00:06:44.265
+So design tools will work with any of
+
+00:06:44.275 --> 00:06:46.745
+these typically.
+
+00:06:46.755 --> 00:06:48.345
+Um so we're going to start with a simple
+
+00:06:48.355 --> 00:06:50.505
+example, which is just a counter. Um
+
+00:06:50.515 --> 00:06:53.505
+it's a three-bit gray code ring up
+
+00:06:53.515 --> 00:06:55.825
+counter only. There's no input. It just
+
+00:06:55.835 --> 00:06:58.065
+on every clock, it counts up in a gray
+
+00:06:58.075 --> 00:07:00.665
+sequence as shown here. So one bit at a
+
+00:07:00.675 --> 00:07:03.465
+time is changing. I've got uh three
+
+00:07:03.475 --> 00:07:05.185
+bits. I've got eight states. I've I've
+
+00:07:05.195 --> 00:07:06.705
+numbered them rather I should really,
+
+00:07:06.715 --> 00:07:08.305
+you know, could give them names. We
+
+00:07:08.315 --> 00:07:10.425
+start at state zero and you'll see I've
+
+00:07:10.435 --> 00:07:12.425
+drawn an arc and there's no condition.
+
+00:07:12.435 --> 00:07:13.985
+There's only the output written for the
+
+00:07:13.995 --> 00:07:15.085
+arc.
+
+00:07:15.095 --> 00:07:16.585
+So an arc without an input is
+
+00:07:16.595 --> 00:07:19.065
+unconditional and obviously it's a
+
+00:07:19.075 --> 00:07:20.625
+transition on the next clock edge. So
+
+00:07:20.635 --> 00:07:23.105
+we'll go from zero to one to two. Now
+
+00:07:23.115 --> 00:07:24.825
+you'll I've drawn the out on the arc, so
+
+00:07:24.835 --> 00:07:26.625
+bear in mind that output is when we're
+
+00:07:26.635 --> 00:07:30.265
+at our current state zero, right?
+
+00:07:30.275 --> 00:07:32.265
+Un- unconditional depend on the input.
+
+00:07:32.275 --> 00:07:34.625
+So that's the output when we this when
+
+00:07:34.635 --> 00:07:36.505
+we're on state zero and then when we go
+
+00:07:36.515 --> 00:07:37.945
+around, we get the output when we're on
+
+00:07:37.955 --> 00:07:41.085
+state one and so on.
+
+00:07:41.095 --> 00:07:42.665
+Now, let's now at a sequence detect,
+
+00:07:42.675 --> 00:07:44.025
+look at a sequence detector. It's the
+
+00:07:44.035 --> 00:07:45.825
+same one as I used in a previous video
+
+00:07:45.835 --> 00:07:47.745
+with the mirror model example. We're
+
+00:07:47.755 --> 00:07:50.625
+going to have a single single bit input
+
+00:07:50.635 --> 00:07:52.105
+and uh we're going to detect the
+
+00:07:52.115 --> 00:07:54.465
+sequence 01011.
+
+00:07:54.475 --> 00:07:56.905
+And we have an output called Y, uh which
+
+00:07:56.915 --> 00:07:58.545
+we're going to set to one once we have
+
+00:07:58.555 --> 00:08:00.745
+fully detected that sequence. Otherwise,
+
+00:08:00.755 --> 00:08:03.185
+the output is zero. So we start with
+
+00:08:03.195 --> 00:08:04.665
+this we have to start with some initial
+
+00:08:04.675 --> 00:08:07.025
+arc. This is basically where a starting
+
+00:08:07.035 --> 00:08:08.687
+point where haven't detected any of the
+
+00:08:08.697 --> 00:08:10.767
+sequence.
+
+00:08:10.777 --> 00:08:12.527
+From every I've drawn an arrow on the
+
+00:08:12.537 --> 00:08:14.167
+left, that's just to show that that's
+
+00:08:14.177 --> 00:08:17.727
+that's an initial um uh state um or it
+
+00:08:17.737 --> 00:08:20.687
+might be the reset state.
+
+00:08:20.697 --> 00:08:22.087
+Uh so for a single input, we're going to
+
+00:08:22.097 --> 00:08:24.367
+have to have true trans two transitions
+
+00:08:24.377 --> 00:08:26.247
+from every state corresponding to either
+
+00:08:26.257 --> 00:08:30.247
+a zero or a one input. And if we match a
+
+00:08:30.257 --> 00:08:32.727
+bit in the sequence,
+
+00:08:32.737 --> 00:08:35.987
+we move along to a new state.
+
+00:08:35.997 --> 00:08:38.207
+So in this example, if we receive a
+
+00:08:38.217 --> 00:08:41.047
+zero, right, we've now got which which
+
+00:08:41.057 --> 00:08:42.967
+uh that's that the first bit in the
+
+00:08:42.977 --> 00:08:46.107
+sequence, we would need a new state B.
+
+00:08:46.117 --> 00:08:47.987
+The output, so we draw that with an arc
+
+00:08:47.997 --> 00:08:49.987
+with a zero on the left hand side of the
+
+00:08:49.997 --> 00:08:51.467
+slash and a zero showing we still
+
+00:08:51.477 --> 00:08:52.947
+haven't detected the the sequence, so
+
+00:08:52.957 --> 00:08:55.787
+it's output zero. If we detect a one,
+
+00:08:55.797 --> 00:08:57.307
+well, we haven't detected the initial
+
+00:08:57.317 --> 00:08:58.787
+bit of a sequence. We're going to sit in
+
+00:08:58.797 --> 00:09:01.547
+state A. So I've drawn that with the arc
+
+00:09:01.557 --> 00:09:03.507
+with a one which curves back onto state
+
+00:09:03.517 --> 00:09:05.787
+A. And and we can progress along the
+
+00:09:05.797 --> 00:09:08.107
+sequence like that.
+
+00:09:08.117 --> 00:09:10.307
+Um the output is going to sit stay at
+
+00:09:10.317 --> 00:09:11.827
+zero until we've detected the whole
+
+00:09:11.837 --> 00:09:13.067
+sequence.
+
+00:09:13.077 --> 00:09:15.787
+Uh if we have a match in the sequence,
+
+00:09:15.797 --> 00:09:17.987
+we move along to a new state. So as I
+
+00:09:17.997 --> 00:09:20.427
+said, state B is I've detected a zero.
+
+00:09:20.437 --> 00:09:22.787
+State C is I've detected a zero and then
+
+00:09:22.797 --> 00:09:25.087
+I've detected a one. So two bits along
+
+00:09:25.097 --> 00:09:27.647
+the sequence. You'll so that you can see
+
+00:09:27.657 --> 00:09:30.007
+that in this diagram. Note that for
+
+00:09:30.017 --> 00:09:32.607
+state B, if we detect zeros, right,
+
+00:09:32.617 --> 00:09:35.727
+that's if we detect a zero zero, well,
+
+00:09:35.737 --> 00:09:37.927
+that that zero could be the beginning of
+
+00:09:37.937 --> 00:09:39.607
+a sequence. So we're going to sit at
+
+00:09:39.617 --> 00:09:40.847
+state B. We don't go back to the
+
+00:09:40.857 --> 00:09:43.567
+beginning, right? Um we're we're sitting
+
+00:09:43.577 --> 00:09:45.687
+there, we're going to sit there. We we
+
+00:09:45.697 --> 00:09:48.807
+you know, with uh zeros coming in,
+
+00:09:48.817 --> 00:09:50.607
+sitting in state B until we receive a
+
+00:09:50.617 --> 00:09:51.487
+one.
+
+00:09:51.497 --> 00:09:53.207
+So we've now received zero one, we're on
+
+00:09:53.217 --> 00:09:56.487
+to state C.
+
+00:09:56.497 --> 00:09:58.127
+Um so typically then the way I would
+
+00:09:58.137 --> 00:10:00.767
+write this is if we receive a bit, if it
+
+00:10:00.777 --> 00:10:02.727
+if if the bit is a new part in the
+
+00:10:02.737 --> 00:10:05.287
+sequence, we move to a new state. If we
+
+00:10:05.297 --> 00:10:07.247
+can see that we've got a subset of the
+
+00:10:07.257 --> 00:10:10.367
+sequence been detected, um we go back to
+
+00:10:10.377 --> 00:10:11.968
+the the state corresponding to the
+
+00:10:11.978 --> 00:10:13.568
+appropriate prefix signals. In this
+
+00:10:13.578 --> 00:10:17.528
+case, as I said, uh zero one zero. So,
+
+00:10:17.538 --> 00:10:20.448
+if we go to state uh D, that's we've
+
+00:10:20.458 --> 00:10:22.208
+detected a zero.
+
+00:10:22.218 --> 00:10:23.688
+If we got a one at this point, we've
+
+00:10:23.698 --> 00:10:28.488
+received uh uh zero one one. Uh and
+
+00:10:28.498 --> 00:10:31.488
+that's not a prefix of the sequence,
+
+00:10:31.498 --> 00:10:34.692
+right? Uh so we go back to state A.
+
+00:10:34.702 --> 00:10:35.388
+&gt;&gt; [sighs]
+
+00:10:35.398 --> 00:10:37.568
+&gt;&gt; Uh right, so we we've got state D. We
+
+00:10:37.578 --> 00:10:39.568
+receive a zero. That could be the
+
+00:10:39.578 --> 00:10:41.008
+beginning of a sequence. So, yes, we go
+
+00:10:41.018 --> 00:10:44.248
+back to state B. Um and if we receive a
+
+00:10:44.258 --> 00:10:46.128
+one, we've now received zero one zero
+
+00:10:46.138 --> 00:10:48.808
+one. We go to a new state. So, now what
+
+00:10:48.818 --> 00:10:50.648
+now what happens? If we've received a
+
+00:10:50.658 --> 00:10:53.488
+one from state E, we've now detected
+
+00:10:53.498 --> 00:10:55.508
+zero if you follow along the the uh the
+
+00:10:55.518 --> 00:10:57.388
+the the as we move along the states,
+
+00:10:57.398 --> 00:11:00.628
+zero one zero one one. We output a one
+
+00:11:00.638 --> 00:11:03.028
+immediately and can go back to state A.
+
+00:11:03.038 --> 00:11:04.788
+We've detected the sequence. We can go
+
+00:11:04.798 --> 00:11:07.688
+back listening to detect a new sequence.
+
+00:11:07.698 --> 00:11:09.628
+What if we receive a zero? Well, that
+
+00:11:09.638 --> 00:11:12.348
+means we've received zero one zero one
+
+00:11:12.358 --> 00:11:16.508
+zero. Uh zero one zero is a prefix. So,
+
+00:11:16.518 --> 00:11:19.548
+us corresponds to state D.
+
+00:11:19.558 --> 00:11:21.228
+And indeed, if we keep receiving zero
+
+00:11:21.238 --> 00:11:22.948
+one zero ones, we're going to keep going
+
+00:11:22.958 --> 00:11:26.188
+round between state D and E,
+
+00:11:26.198 --> 00:11:29.148
+right? Until we receive a one and we've
+
+00:11:29.158 --> 00:11:31.268
+detected the whole sequence and we go we
+
+00:11:31.278 --> 00:11:34.308
+go back to the beginning.
+
+00:11:34.318 --> 00:11:36.428
+So, that's our sequence detector. If we
+
+00:11:36.438 --> 00:11:38.188
+compare that with the Mealy model for
+
+00:11:38.198 --> 00:11:39.988
+this sequence that I showed before,
+
+00:11:39.998 --> 00:11:41.588
+you'll see it actually has one fewer
+
+00:11:41.598 --> 00:11:44.248
+states than the Moore model. As I
+
+00:11:44.258 --> 00:11:46.128
+mentioned, Mealy models often require
+
+00:11:46.138 --> 00:11:48.608
+fewer states. Implementing this is very
+
+00:11:48.618 --> 00:11:50.808
+similar to before. The only difference
+
+00:11:50.818 --> 00:11:54.608
+is now that the output is requires uh is
+
+00:11:54.618 --> 00:11:57.208
+a function of the current state and the
+
+00:11:57.218 --> 00:11:58.448
+inputs.
+
+00:11:58.458 --> 00:12:01.888
+So, we take our diagram.
+
+00:12:01.898 --> 00:12:05.248
+We have to the first thing we do as as
+
+00:12:05.258 --> 00:12:07.248
+before is we assign state values, bits
+
+00:12:07.258 --> 00:12:08.928
+for the state values.
+
+00:12:08.938 --> 00:12:10.408
+We have five states. We're going to need
+
+00:12:10.418 --> 00:12:13.089
+three bits. So, I've allocated them here
+
+00:12:13.099 --> 00:12:16.489
+uh in a in a gray sequence, um which is
+
+00:12:16.499 --> 00:12:19.169
+often my starting point um when I'm
+
+00:12:19.179 --> 00:12:23.249
+assigning bits.
+
+00:12:23.259 --> 00:12:26.169
+Uh we from there, we do a characteristic
+
+00:12:26.179 --> 00:12:26.889
+table.
+
+00:12:26.899 --> 00:12:29.769
+So a characteristic table, we we have a
+
+00:12:29.779 --> 00:12:32.569
+row for every single transition. So
+
+00:12:32.579 --> 00:12:34.289
+we've got 10 transitions because we've
+
+00:12:34.299 --> 00:12:36.489
+got five states, two transitions from
+
+00:12:36.499 --> 00:12:37.989
+each state.
+
+00:12:37.999 --> 00:12:40.209
+And so on the left hand side, you can
+
+00:12:40.219 --> 00:12:42.249
+see I've got the state label. I've got
+
+00:12:42.259 --> 00:12:45.529
+the input P, right? So so those
+
+00:12:45.539 --> 00:12:47.929
+correspond to the that I've then written
+
+00:12:47.939 --> 00:12:51.109
+the current state bits S2, S1 and S0. So
+
+00:12:51.119 --> 00:12:53.589
+for state A, that's 000 from the state
+
+00:12:53.599 --> 00:12:57.389
+table. Uh for state B, 001 and so on. So
+
+00:12:57.399 --> 00:13:00.509
+if we look at state A, um if we receive
+
+00:13:00.519 --> 00:13:02.749
+a zero coming in, if we look at the
+
+00:13:02.759 --> 00:13:04.629
+diagram, we go to state B and we output
+
+00:13:04.639 --> 00:13:08.029
+a zero. So why the output stays at zero.
+
+00:13:08.039 --> 00:13:10.029
+The new state values on the right here,
+
+00:13:10.039 --> 00:13:14.789
+NS2, NS1 and NS0 change to 001 state B.
+
+00:13:14.799 --> 00:13:18.309
+If we received a one coming in for P on
+
+00:13:18.319 --> 00:13:20.389
+the second row, you can see that we stay
+
+00:13:20.399 --> 00:13:22.589
+on the same state and we output zero. So
+
+00:13:22.599 --> 00:13:24.509
+if you look at the output Y column on
+
+00:13:24.519 --> 00:13:26.069
+the right hand side of this table, you
+
+00:13:26.079 --> 00:13:29.029
+can see that it only goes to one for one
+
+00:13:29.039 --> 00:13:30.909
+transition when we've detected the whole
+
+00:13:30.919 --> 00:13:32.929
+sequence, otherwise it's zero.
+
+00:13:32.939 --> 00:13:35.209
+The logic for that um should be fairly
+
+00:13:35.219 --> 00:13:36.529
+trivial and so I'm not going to go
+
+00:13:36.539 --> 00:13:38.449
+through that. For all of the other
+
+00:13:38.459 --> 00:13:40.729
+transitions, we have to we we now have a
+
+00:13:40.739 --> 00:13:42.289
+characteristic table, we have a truth
+
+00:13:42.299 --> 00:13:44.129
+table.
+
+00:13:44.139 --> 00:13:45.929
+We can use whatever techniques we want
+
+00:13:45.939 --> 00:13:47.769
+to work out the logic functions for
+
+00:13:47.779 --> 00:13:50.089
+that, uh Karnaugh maps for example. So
+
+00:13:50.099 --> 00:13:51.649
+here are the Karnaugh maps corresponding
+
+00:13:51.659 --> 00:13:54.129
+to the next state values.
+
+00:13:54.139 --> 00:13:56.809
+Um uh obviously this one's pretty
+
+00:13:56.819 --> 00:13:58.609
+simple, but anyway, whatever technique
+
+00:13:58.619 --> 00:14:01.789
+you you you want, you use Karnaugh maps.
+
+00:14:01.799 --> 00:14:02.649
+From those Karnaugh maps and the from
+
+00:14:02.659 --> 00:14:05.329
+the table, we can now derive functions.
+
+00:14:05.339 --> 00:14:07.729
+We've got functions for the output which
+
+00:14:07.739 --> 00:14:11.689
+now depends on the input P and uh state
+
+00:14:11.699 --> 00:14:12.929
+bit two.
+
+00:14:12.939 --> 00:14:15.251
+We've got next state two and so this I
+
+00:14:15.261 --> 00:14:16.611
+said, I've derived these functions,
+
+00:14:16.621 --> 00:14:18.971
+whatever techniques you, Karnaugh maps
+
+00:14:18.981 --> 00:14:21.171
+are quite helpful for this. So that's
+
+00:14:21.181 --> 00:14:23.571
+basically we then implement that in uh
+
+00:14:23.581 --> 00:14:25.771
+logic in the similar form that we did
+
+00:14:25.781 --> 00:14:26.991
+for the Mealy model.
+
+00:14:27.001 --> 00:14:30.211
+And so we this this gives us our logic
+
+00:14:30.221 --> 00:14:33.251
+block for the output for Y and our logic
+
+00:14:33.261 --> 00:14:35.211
+block for the three bits of the next
+
+00:14:35.221 --> 00:14:37.211
+state. And then of course, we also have
+
+00:14:37.221 --> 00:14:38.931
+the block, the the flip flops or the
+
+00:14:38.941 --> 00:14:41.131
+registers that hold the current state.
+
+00:14:41.141 --> 00:14:43.091
+So that's pretty much it in terms of
+
+00:14:43.101 --> 00:14:45.091
+Mealy model uh and particularly
+
+00:14:45.101 --> 00:14:47.131
+comparing it to the Moore model. And now
+
+00:14:47.141 --> 00:14:49.531
+that I've covered this, uh you will find
+
+00:14:49.541 --> 00:14:51.891
+some problems, some examples for you to
+
+00:14:51.901 --> 00:14:54.131
+practice on in the attached file with
+
+00:14:54.141 --> 00:14:56.011
+this video.
+
+00:14:56.021 --> 00:14:58.051
+These videos are supported by Ardeno
+
+00:14:58.061 --> 00:15:00.291
+Consulting Limited, a UK based
+
+00:15:00.301 --> 00:15:01.451
+management training and business
+
+00:15:01.461 --> 00:15:04.011
+coaching firm. It provides specialist
+
+00:15:04.021 --> 00:15:05.331
+communication and management skills
+
+00:15:05.341 --> 00:15:06.771
+training for the manufacturing and
+
+00:15:06.781 --> 00:15:09.661
+engineering sectors.
+

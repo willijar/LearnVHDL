@@ -1,0 +1,769 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:02.900 --> 00:00:04.890
+So in the previous video, I explained
+
+00:00:04.900 --> 00:00:06.790
+that you only learn what is correct by
+
+00:00:06.800 --> 00:00:08.490
+doing it yourself.
+
+00:00:08.500 --> 00:00:10.390
+And I showed you how to make use of the
+
+00:00:10.400 --> 00:00:11.790
+code reviewer
+
+00:00:11.800 --> 00:00:12.990
+AI
+
+00:00:13.000 --> 00:00:14.990
+that I've provided for you. In this
+
+00:00:15.000 --> 00:00:16.490
+video, I'm going to talk about the
+
+00:00:16.500 --> 00:00:19.890
+Claude VHDL AI tutor. This is based
+
+00:00:19.900 --> 00:00:22.090
+still based around the same principle.
+
+00:00:22.100 --> 00:00:24.290
+It is optional and none of the exercises
+
+00:00:24.300 --> 00:00:26.990
+depend upon it.
+
+00:00:27.000 --> 00:00:29.490
+So it is in your repository already. Now
+
+00:00:29.500 --> 00:00:31.490
+the rule here is it will ask, but it
+
+00:00:31.500 --> 00:00:33.390
+won't tell you the answer.
+
+00:00:33.400 --> 00:00:36.590
+It guides you with questions and hints,
+
+00:00:36.600 --> 00:00:38.890
+but it will not write your solution. And
+
+00:00:38.900 --> 00:00:40.690
+so that's how it's been designed. So
+
+00:00:40.700 --> 00:00:43.790
+this tutor, it knows the exercises that
+
+00:00:43.800 --> 00:00:45.490
+you've been given, the workbook. It
+
+00:00:45.500 --> 00:00:47.190
+knows the coding rules the same as the
+
+00:00:47.200 --> 00:00:49.790
+other reviewer and the tools that you
+
+00:00:49.800 --> 00:00:52.190
+have available. And it also knows about
+
+00:00:52.200 --> 00:00:56.090
+the videos that belong with this course.
+
+00:00:56.100 --> 00:00:58.490
+It sees the same analyzer and simulator
+
+00:00:58.500 --> 00:01:01.290
+messages as you do, right? So it can see
+
+00:01:01.300 --> 00:01:04.689
+the same messages as well.
+
+00:01:04.699 --> 00:01:06.590
+The thing here is though that it can
+
+00:01:06.600 --> 00:01:08.090
+also point you to the right part of a
+
+00:01:08.100 --> 00:01:09.290
+video.
+
+00:01:09.300 --> 00:01:10.290
+So
+
+00:01:10.300 --> 00:01:12.590
+if you ask it and you're not sure, you
+
+00:01:12.600 --> 00:01:14.190
+you know, it can it can show you which
+
+00:01:14.200 --> 00:01:15.990
+video and give you a link to the video
+
+00:01:16.000 --> 00:01:18.290
+on YouTube that belongs with it.
+
+00:01:18.300 --> 00:01:19.990
+It remembers your progress between
+
+00:01:20.000 --> 00:01:21.890
+sessions as well. So it keeps short
+
+00:01:21.900 --> 00:01:23.890
+notes on your progress as you go along
+
+00:01:23.900 --> 00:01:29.190
+so it can pick up where it left off.
+
+00:01:29.200 --> 00:01:31.290
+So the first thing with this is you do
+
+00:01:31.300 --> 00:01:33.390
+need a paid Claude plan to make use of
+
+00:01:33.400 --> 00:01:36.390
+it or a Claude console account.
+
+00:01:36.400 --> 00:01:38.690
+The free plan does not include Claude
+
+00:01:38.700 --> 00:01:41.190
+code which this depends upon. So as I
+
+00:01:41.200 --> 00:01:42.190
+said,
+
+00:01:42.200 --> 00:01:43.690
+and full details are in the workbook on
+
+00:01:43.700 --> 00:01:46.790
+this. So as I said, this is optional,
+
+00:01:46.800 --> 00:01:49.490
+but can be very useful
+
+00:01:49.500 --> 00:01:53.690
+if you to help in your learning.
+
+00:01:53.700 --> 00:01:54.790
+So the [clears throat] instructions are
+
+00:01:54.800 --> 00:01:56.990
+in VS Code. You go and install the
+
+00:01:57.000 --> 00:01:58.990
+Claude code extension and I will go
+
+00:01:59.000 --> 00:01:59.882
+through
+
+00:01:59.892 --> 00:02:02.482
+uh after this uh slide. So you go
+
+00:02:02.492 --> 00:02:03.882
+through the install the Claude code
+
+00:02:03.892 --> 00:02:06.682
+extension within topic. You open the top
+
+00:02:06.692 --> 00:02:09.082
+folder of your repository as usual. So
+
+00:02:09.092 --> 00:02:11.882
+you open it uh as usual.
+
+00:02:11.892 --> 00:02:14.282
+You open the Claude code panel and sign
+
+00:02:14.292 --> 00:02:15.282
+in.
+
+00:02:15.292 --> 00:02:16.482
+So you'll have to sign in. It says a
+
+00:02:16.492 --> 00:02:17.982
+paid plan.
+
+00:02:17.992 --> 00:02:20.482
+At that point uh you can type hi and
+
+00:02:20.492 --> 00:02:23.982
+that will start the tutor going.
+
+00:02:23.992 --> 00:02:27.882
+So now I'll just show that in VS Code.
+
+00:02:27.892 --> 00:02:31.282
+Here I have uh
+
+00:02:31.292 --> 00:02:33.482
+VS Code open as you can see and I've
+
+00:02:33.492 --> 00:02:36.182
+downloaded the repository for the Learn
+
+00:02:36.192 --> 00:02:39.082
+VHDL. So the first thing is you need to
+
+00:02:39.092 --> 00:02:41.482
+install obviously you need a paid Claude
+
+00:02:41.492 --> 00:02:42.882
+license but the first thing is you need
+
+00:02:42.892 --> 00:02:45.082
+to install the Claude extension.
+
+00:02:45.092 --> 00:02:46.482
+So if you go to extensions I've already
+
+00:02:46.492 --> 00:02:48.482
+installed it here. You should you do a
+
+00:02:48.492 --> 00:02:51.082
+search for Claude in the marketplace and
+
+00:02:51.092 --> 00:02:53.482
+you get Claude code for VS
+
+00:02:53.492 --> 00:02:55.682
+uh code and you click install when it
+
+00:02:55.692 --> 00:02:56.982
+says install.
+
+00:02:56.992 --> 00:02:58.482
+So that's the first thing that you need
+
+00:02:58.492 --> 00:03:00.082
+to do.
+
+00:03:00.092 --> 00:03:01.782
+Okay? So once you have installed the
+
+00:03:01.792 --> 00:03:05.082
+extension we can then look at uh some
+
+00:03:05.092 --> 00:03:07.482
+files uh
+
+00:03:07.492 --> 00:03:09.282
+uh open so we open the top folder of the
+
+00:03:09.292 --> 00:03:11.782
+repository once you've installed that
+
+00:03:11.792 --> 00:03:14.982
+uh open a Claude code panel. So uh
+
+00:03:14.992 --> 00:03:16.882
+either we can do it uh either there's a
+
+00:03:16.892 --> 00:03:19.782
+Claude code down here or we could do it
+
+00:03:19.792 --> 00:03:22.682
+from here um which shows you the usage
+
+00:03:22.692 --> 00:03:23.982
+as well but
+
+00:03:23.992 --> 00:03:25.682
+okay so we've opened a panel for Claude
+
+00:03:25.692 --> 00:03:26.782
+code
+
+00:03:26.792 --> 00:03:28.782
+uh and the first thing you do to start
+
+00:03:28.792 --> 00:03:30.982
+the tutor is simply type hi
+
+00:03:30.992 --> 00:03:32.482
+just just to get it going. It needs
+
+00:03:32.492 --> 00:03:34.282
+something to start.
+
+00:03:34.292 --> 00:03:36.182
+And as you can see we've started it.
+
+00:03:36.192 --> 00:03:38.782
+It's um reading all the instructions
+
+00:03:38.792 --> 00:03:40.182
+that I've given in there how to be a
+
+00:03:40.192 --> 00:03:42.582
+tutor. In this case I've used it already
+
+00:03:42.592 --> 00:03:45.082
+so it's saying welcome back.
+
+00:03:45.092 --> 00:03:46.582
+Um but obviously if you start out it
+
+00:03:46.592 --> 00:03:48.282
+will have a different message. It
+
+00:03:48.292 --> 00:03:50.082
+remembers where you've been so it will
+
+00:03:50.092 --> 00:03:51.682
+tell you where to where to continue with
+
+00:03:51.692 --> 00:04:13.884
+your work.
+
+00:04:13.894 --> 00:04:15.484
+&gt;&gt; So what kinds of things can you do?
+
+00:04:15.494 --> 00:04:16.984
+Well, you can ask the the tutor for
+
+00:04:16.994 --> 00:04:19.484
+help. So what you should do though to
+
+00:04:19.494 --> 00:04:21.884
+make best use of it is say what you have
+
+00:04:21.894 --> 00:04:24.484
+tried and what you expected.
+
+00:04:24.494 --> 00:04:26.384
+So for example, you might say my counter
+
+00:04:26.394 --> 00:04:28.884
+test bench fails at 4 nanoseconds. So
+
+00:04:28.894 --> 00:04:30.084
+you've run the you've done done the
+
+00:04:30.094 --> 00:04:31.984
+counter, you've run the test bench, it
+
+00:04:31.994 --> 00:04:33.784
+gives you an error. I expected the
+
+00:04:33.794 --> 00:04:36.284
+counter to be three, but it is true
+
+00:04:36.294 --> 00:04:38.084
+two.
+
+00:04:38.094 --> 00:04:39.484
+Now what you should do is with this
+
+00:04:39.494 --> 00:04:41.084
+tutor is you should expect a question
+
+00:04:41.094 --> 00:04:42.284
+back. It's not going to give you the
+
+00:04:42.294 --> 00:04:44.584
+answer. What it's going to do is is ask
+
+00:04:44.594 --> 00:04:46.384
+you more questions to try and help you
+
+00:04:46.394 --> 00:04:48.784
+find the answer. So try to answer its
+
+00:04:48.794 --> 00:04:50.784
+questions even if you're unsure. So
+
+00:04:50.794 --> 00:04:52.284
+don't doesn't matter if you answer them
+
+00:04:52.294 --> 00:04:53.284
+wrong.
+
+00:04:53.294 --> 00:04:55.484
+And if you're still stuck, say so and it
+
+00:04:55.494 --> 00:04:57.384
+will give you a more specific hint. So
+
+00:04:57.394 --> 00:04:59.284
+it will guide you to try and get you to
+
+00:04:59.294 --> 00:05:01.384
+work out the correct answer.
+
+00:05:01.394 --> 00:05:03.384
+So another good message to use would be
+
+00:05:03.394 --> 00:05:05.784
+what does this analyzer error on line 23
+
+00:05:05.794 --> 00:05:07.284
+mean? So if you don't understand the
+
+00:05:07.294 --> 00:05:10.484
+output that's generated uh from Vivado
+
+00:05:10.494 --> 00:05:12.584
+or GHDL depending which tools you're
+
+00:05:12.594 --> 00:05:13.684
+using,
+
+00:05:13.694 --> 00:05:15.684
+uh you can ask it and and it can see the
+
+00:05:15.694 --> 00:05:18.984
+message um and give you some guidance.
+
+00:05:18.994 --> 00:05:20.884
+And you can ask more more generally, you
+
+00:05:20.894 --> 00:05:22.684
+can ask why should I use a clock enable
+
+00:05:22.694 --> 00:05:24.984
+rather than a slower clock?
+
+00:05:24.994 --> 00:05:26.484
+Um and the other thing you can do is you
+
+00:05:26.494 --> 00:05:28.484
+can ask on what video should I watch?
+
+00:05:28.494 --> 00:05:29.984
+You can always add that and it will give
+
+00:05:29.994 --> 00:05:31.584
+you a link if if there is something
+
+00:05:31.594 --> 00:05:32.884
+covered in one of the videos, it will
+
+00:05:32.894 --> 00:05:35.684
+give a link to that as well.
+
+00:05:35.694 --> 00:05:38.284
+So I'll do some examples now in VS Code.
+
+00:05:38.294 --> 00:05:40.384
+So one of the various ways you can use
+
+00:05:40.394 --> 00:05:41.784
+this, you can obviously ask the tutor
+
+00:05:41.794 --> 00:05:43.284
+questions as you go along, but one of
+
+00:05:43.294 --> 00:05:44.384
+the things you can do is you can
+
+00:05:44.394 --> 00:05:45.984
+highlight a piece of code that you've
+
+00:05:45.994 --> 00:05:46.984
+written.
+
+00:05:46.994 --> 00:05:48.484
+Here I'm just picking a piece from one
+
+00:05:48.494 --> 00:05:50.784
+of my test benches I give you and you
+
+00:05:50.794 --> 00:05:55.784
+can just ask explain
+
+00:05:55.794 --> 00:05:58.184
+the selected piece of code
+
+00:05:58.194 --> 00:06:00.384
+so it can see what you selected.
+
+00:06:00.394 --> 00:06:01.484
+Uh
+
+00:06:01.494 --> 00:06:03.384
+and it will do a bit, right? So it it
+
+00:06:03.394 --> 00:06:06.185
+understands it it and of course uh this
+
+00:06:06.195 --> 00:06:07.985
+is a ask don't tell type tutor, so it's
+
+00:06:07.995 --> 00:06:10.585
+actually going to ask you questions.
+
+00:06:10.595 --> 00:06:16.485
+Um.
+
+00:06:16.495 --> 00:06:18.185
+And so there And so it's asked you a
+
+00:06:18.195 --> 00:06:19.985
+question at the end doing some thinking
+
+00:06:19.995 --> 00:06:21.885
+in that. So that's one of the ways you
+
+00:06:21.895 --> 00:06:30.685
+can use it.
+
+00:06:30.695 --> 00:06:32.485
+Okay. So the other thing I wanted to
+
+00:06:32.495 --> 00:06:35.785
+just show is we've got clock prescaler
+
+00:06:35.795 --> 00:06:37.585
+uh VHD, so I'm going to do the clock
+
+00:06:37.595 --> 00:06:49.585
+prescaler and I could say um
+
+00:06:49.595 --> 00:06:54.885
+finish the code.
+
+00:06:54.895 --> 00:06:57.385
+And you can see it uh
+
+00:06:57.395 --> 00:06:59.085
+it will will happily go through a step
+
+00:06:59.095 --> 00:07:00.985
+at a time, help you learn as you go
+
+00:07:00.995 --> 00:07:02.985
+along, but it doesn't automatically give
+
+00:07:02.995 --> 00:07:04.485
+you the answer. And it tells you where
+
+00:07:04.495 --> 00:07:06.385
+to start. So this can be useful. It can
+
+00:07:06.395 --> 00:07:08.285
+tell you where to start thinking about
+
+00:07:08.295 --> 00:07:10.085
+it.
+
+00:07:10.095 --> 00:07:13.085
+So this is the recommended workflow uh
+
+00:07:13.095 --> 00:07:15.885
+if you're using this tutor.
+
+00:07:15.895 --> 00:07:17.685
+Um you first of all you do your own
+
+00:07:17.695 --> 00:07:19.685
+attempt, have your own attempt at it,
+
+00:07:19.695 --> 00:07:22.485
+and you run the analyzer. Uh you read
+
+00:07:22.495 --> 00:07:24.585
+the messages. You might run a simulator
+
+00:07:24.595 --> 00:07:26.485
+as well depending what you're doing, but
+
+00:07:26.495 --> 00:07:28.885
+at least run the analyzer. So
+
+00:07:28.895 --> 00:07:31.885
+um the right if And if you're stuck, ask
+
+00:07:31.895 --> 00:07:33.885
+the tutor. Obviously if you're not
+
+00:07:33.895 --> 00:07:36.285
+stuck, we can move on and run the code
+
+00:07:36.295 --> 00:07:38.785
+review uh and commit with git. But if
+
+00:07:38.795 --> 00:07:40.885
+you're stuck, go and ask the tutor, you
+
+00:07:40.895 --> 00:07:41.785
+know.
+
+00:07:41.795 --> 00:07:44.085
+And what it will do is uh run the test
+
+00:07:44.095 --> 00:07:46.885
+bench, and if the test bench fails
+
+00:07:46.895 --> 00:07:48.285
+uh
+
+00:07:48.295 --> 00:07:49.885
+you know go back and have another go and
+
+00:07:49.895 --> 00:07:52.285
+keep going round this loop until you've
+
+00:07:52.295 --> 00:07:53.685
+passed the test bench. Note that the
+
+00:07:53.695 --> 00:07:56.085
+test bench does not mean the code is
+
+00:07:56.095 --> 00:07:58.385
+correct as always I've I've always said
+
+00:07:58.395 --> 00:08:00.285
+that. So at some point you will pass the
+
+00:08:00.295 --> 00:08:02.285
+test bench. You can then run the tutor
+
+00:08:02.295 --> 00:08:03.885
+code review that I've talked about
+
+00:08:03.895 --> 00:08:06.985
+previously using Copilot and VS Code,
+
+00:08:06.995 --> 00:08:08.087
+which will give you some further
+
+00:08:08.097 --> 00:08:10.087
+feedback. From that, you might make some
+
+00:08:10.097 --> 00:08:11.587
+further changes and have to go round the
+
+00:08:11.597 --> 00:08:13.187
+loop again.
+
+00:08:13.197 --> 00:08:15.187
+And finally, when you're happy with your
+
+00:08:15.197 --> 00:08:17.487
+your answer, you can commit with Git. So
+
+00:08:17.497 --> 00:08:19.387
+that's the process you should go
+
+00:08:19.397 --> 00:08:20.687
+through.
+
+00:08:20.697 --> 00:08:23.187
+Now, using the tutor sensibly, it cannot
+
+00:08:23.197 --> 00:08:25.287
+edit your EHDL constraints or build
+
+00:08:25.297 --> 00:08:27.787
+files.
+
+00:08:27.797 --> 00:08:29.687
+So that's that's one of the rules I've
+
+00:08:29.697 --> 00:08:31.587
+built into it.
+
+00:08:31.597 --> 00:08:33.487
+Read each command. So it will it may
+
+00:08:33.497 --> 00:08:35.787
+give you it may run some commands, but
+
+00:08:35.797 --> 00:08:38.487
+read each command before approving it,
+
+00:08:38.497 --> 00:08:41.887
+right? So just be careful that the VHDL
+
+00:08:41.897 --> 00:08:44.387
+does have access to run commands. So it
+
+00:08:44.397 --> 00:08:45.887
+might run the analyzer and things, but
+
+00:08:45.897 --> 00:08:47.287
+make sure you understand what it's
+
+00:08:47.297 --> 00:08:48.587
+doing.
+
+00:08:48.597 --> 00:08:50.487
+And I would recommend that you start a
+
+00:08:50.497 --> 00:08:53.587
+new conversation for each exercise.
+
+00:08:53.597 --> 00:08:55.287
+The other thing to bear in mind is is
+
+00:08:55.297 --> 00:08:57.287
+this is on a paid plan and you're using
+
+00:08:57.297 --> 00:08:59.287
+your paid credits and the usage, how
+
+00:08:59.297 --> 00:09:00.987
+much you can use it, is limited by your
+
+00:09:00.997 --> 00:09:04.487
+plan.
+
+00:09:04.497 --> 00:09:06.187
+Other thing to bear in mind with the
+
+00:09:06.197 --> 00:09:08.287
+normal paid plans for individuals is
+
+00:09:08.297 --> 00:09:09.887
+your files and messages do go to
+
+00:09:09.897 --> 00:09:11.787
+Anthropic. They're uploaded to the cloud
+
+00:09:11.797 --> 00:09:14.387
+for analysis. So clearly keep passwords
+
+00:09:14.397 --> 00:09:16.487
+and personal information out.
+
+00:09:16.497 --> 00:09:19.487
+And as always with using any AI tool,
+
+00:09:19.497 --> 00:09:21.287
+the tutor can be wrong.
+
+00:09:21.297 --> 00:09:23.187
+You are responsible. As an engineer,
+
+00:09:23.197 --> 00:09:24.487
+you're always responsible for your
+
+00:09:24.497 --> 00:09:27.787
+design.
+
+00:09:27.797 --> 00:09:29.787
+These videos are supported by Arden Oak
+
+00:09:29.797 --> 00:09:31.987
+Consulting Limited, a UK-based
+
+00:09:31.997 --> 00:09:33.187
+management training and business
+
+00:09:33.197 --> 00:09:34.887
+coaching firm.
+
+00:09:34.897 --> 00:09:36.487
+It provides specialist communication and
+
+00:09:36.497 --> 00:09:37.587
+management skills training for the
+
+00:09:37.597 --> 00:09:41.697
+manufacturing and engineering sectors.
+
