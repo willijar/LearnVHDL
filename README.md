@@ -117,7 +117,8 @@ constraints (`.xdc`) files and the part number in `Taskfile.yml`.
 
 ## Getting started
 
-1. Clone this repository to get your own working copy, for example with "Clone Git Repository" in Visual Studio Code.
+1. Click **Use this template** on GitHub to make your own copy of this repository, then clone it, for example with
+   "Clone Git Repository" in Visual Studio Code.
 2. Open the top folder of the repository in Visual Studio Code.
 3. Set up your tools by following section 1.4 of the [workbook](VHDL-Introduction-Exercises.pdf) and the setup video.
 4. Work through the exercises in the workbook in order.
@@ -167,6 +168,30 @@ finish an exercise. In Visual Studio Code:
 
 * Go to the "Source Control" panel.
 * Select the changed files you want to push (I suggest selecting all) and choose "Commit and Sync".
+
+## Getting course updates
+
+The course is updated from time to time, for example with a corrected testbench or a new edition of the workbook.
+Your copy does not change by itself, but you can pull each update into it. First commit your own work, then open a
+terminal in your repository folder (**Terminal > New Terminal** in Visual Studio Code) and run:
+
+```sh
+git remote add course https://github.com/willijar/LearnVHDL.git   # the first time only
+git pull --no-rebase course main
+```
+
+The **first** time, add `--allow-unrelated-histories` to the `git pull` command. Your copy was made with **Use this
+template**, so until then it shares no history with the course repository.
+
+If git reports a *conflict*, a file was changed both by you and by the update. The Source Control panel in Visual
+Studio Code lists these files and lets you choose, for each one, which version to keep:
+
+* the designs you wrote: keep your version (`git checkout --ours <file>`);
+* testbenches, data files, scripts and the workbook: take the course version (`git checkout --theirs <file>`);
+* `Taskfile.yml`: keep both changes, so that your own entries in the `DEPENDS` map stay.
+
+Then commit the merge. The first update is the one most likely to conflict, because git has no history to compare
+against; later ones usually merge without any help. The AI tutor can talk you through it.
 
 ## Use of AI
 

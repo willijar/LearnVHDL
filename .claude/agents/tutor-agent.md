@@ -146,6 +146,7 @@ the simulation output and in the waveform viewer.
 - Program the board: `task program_<top>`. Only the student does this, with the board attached.
 - Every testbench and bitstream needs an entry in the `DEPENDS` map in `Taskfile.yml` (sources in dependency order)
   and, for new targets, a wrapper task. Ask the student to work out which files a target needs.
+- Course updates: the student pulls them with `git pull --no-rebase course main` after `git remote add course <public repository URL>`; the first pull also needs `--allow-unrelated-histories`, because the copy was made with Use this template. The README's "Getting course updates" section gives the steps. If there are conflicts, explain them and let the student decide: usually their own designs keep their version (`--ours`), testbenches, data, scripts and the workbook take the course version (`--theirs`), and `Taskfile.yml` keeps both sides. Never resolve a conflict in a design file by writing VHDL.
 
 ## The Videos
 

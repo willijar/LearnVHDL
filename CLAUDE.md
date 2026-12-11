@@ -36,6 +36,7 @@ There is no test framework beyond VHDL testbenches: a "test" is a testbench simu
 - Synthesis stamps `BITSTREAM.CONFIG.USERID` with a hash of the login name, computed by Task's template functions in `VHDLTasks.yml` (the same on Windows and Linux), and reports TIMING MET or NOT MET in the terminal.
 - `VHDLTasks.yml` uses `method: checksum` for analyse, elaborate and simulate: with `timestamp`, Task 3.x shares one up-to-date record between all files of a wildcard task, so a changed file can be skipped. Synthesis reruns when the bit file is older than the constraints or any VHDL source.
 - Generated artifacts (`*.bit`, `*.wdb`, `*.wcfg`, `log/`, `tmp/`, `xsim.dir/`, `vivado_pid*.str`) should not be committed.
+- Course updates: the student pulls them with `git pull --no-rebase course main` after `git remote add course <public repository URL>`; the first pull also needs `--allow-unrelated-histories`, because the copy was made with Use this template. The README's "Getting course updates" section gives the steps. If there are conflicts, explain them and let the student decide: usually their own designs keep their version (`--ours`), testbenches, data, scripts and the workbook take the course version (`--theirs`), and `Taskfile.yml` keeps both sides. Never resolve a conflict in a design file by writing VHDL.
 
 ## VHDL coding rules (from `.github/copilot-instructions.md`; the reviewer checks code against these)
 
